@@ -4,9 +4,9 @@
   "description": "Jeg skal utvikle din første fullstack-applikasjon på egen hånd: en app som holder oversikt over renhold på skolen. Prosjektet gjennomføres individuelt.",
   "main": "index.js",
   "scripts": {
-  "start": "node --env-file=.env server.js",
-  "dev": "node --watch --env-file=.env server.js"
-},
+    "start": "node --env-file=.env server.js",
+    "dev": "node --watch --env-file=.env server.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/IKBNoah/Renholdsapp#readme",
   "dependencies": {
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
   }
 }
