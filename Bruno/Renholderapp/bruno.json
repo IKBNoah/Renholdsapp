@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Renholderapp",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}
