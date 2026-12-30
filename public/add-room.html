@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legg til rom</title>
+</head>
+<body>
+    <main>
+        <p><a href="index.html">Tilbake til listen</a></p>
+        <h1>Legg til rom</h1>
+
+        <form id="room-form">
+            <label>Navn <input type="text" id="name" required></label>
+            <label>Plassering <input type="text" id="location" required></label>
+            <button type="submit">Lagre</button>
+        </form>
+        <p id="message"></p>
+    </main>
+
+    <script>
+        document.getElementById('room-form').addEventListener('submit', async (event) => {
+            event.preventDefault(); // hindrer at siden lastes på nytt
+
+            const response = await fetch('/api/rooms', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: document.getElementById('name').value,
+                    location: document.getElementById('location').value,
+                }),
+            });
+
+            if (response.ok) {
+                location.href = 'index.html';
+            } else {
+                const data = await response.json();
+                document.getElementById('message').textContent = data.error;
+            }
+        });
+    </script>
+</body>
+</html>
