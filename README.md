@@ -17,3 +17,5 @@ System for utlån av utstyr på skolen.
 | Metode | URL | Hva det gjør | Hvem får bruke det |
 | --- | --- | --- | --- |
 | GET | `/api/test` | Tester at serveren svarer | Alle |
+| GET | `/api/rooms` | Viser alle rooms | Alle |
+| POST | `/api/rooms` | Legger til rooms | Alle |
