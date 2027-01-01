@@ -1,3 +1,24 @@
+async function showUser() {
+    const response = await fetch('/api/me');
+    if (!response.ok) {
+      return; // ikke logget inn, lenken "Logg inn" blir stående
+    }
+    const user = await response.json();
+  
+    const userInfo = document.getElementById('user-info');
+    userInfo.textContent = `Logget inn som ${user.name} `;
+  
+    const button = document.createElement('button');
+    button.textContent = 'Logg ut';
+    button.addEventListener('click', logout);
+    userInfo.appendChild(button);
+  }
+  
+  async function logout() {
+    await fetch('/api/logout', { method: 'POST' });
+    location.reload();
+  }
+
 async function showRooms() {
     const list = document.getElementById('rooms-list');
     list.innerHTML = '<li>Laster ...</li>';
@@ -21,3 +42,4 @@ async function showRooms() {
   }
   
   showRooms();
+  showUser();
