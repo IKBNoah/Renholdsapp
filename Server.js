@@ -1,4 +1,5 @@
 import bcrypt from 'bcrypt';
+import session from 'express-session';
 import express from 'express';
 import db from './db.js';
 
@@ -7,6 +8,11 @@ const port = process.env.PORT;
 
 app.use(express.json());
 app.use(express.static('public'));
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+}));
 
 app.get('/api/test', (req, res) => {
     res.json({ melding: 'Server svarer' });
@@ -78,6 +84,51 @@ app.get('/api/rooms', async (req, res) => {
       console.error(error);
       res.status(500).json({ error: 'Noe gikk galt med databasen' });
     }
+  });
+
+  app.post('/api/login', async (req, res) => {
+    try {
+      const email = req.body.email;
+      const password = req.body.password;
+  
+      if (!email || !password) {
+        return res.status(400).json({ error: 'E-post og passord må fylles ut' });
+      }
+  
+      const [rows] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
+      const user = rows[0];
+  
+      if (!user) {
+        return res.status(401).json({ error: 'Feil e-post eller passord' });
+      }
+  
+      if (!user.active) {
+        return res.status(403).json({ error: 'Brukeren er deaktivert' });
+      }
+  
+      const passwordOk = await bcrypt.compare(password, user.password_hash);
+      if (!passwordOk) {
+        return res.status(401).json({ error: 'Feil e-post eller passord' });
+      }
+  
+      req.session.user = { id: user.id, name: user.name, role: user.role };
+      res.json(req.session.user);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Noe gikk galt med databasen' });
+    }
+  });
+  
+  app.post('/api/logout', (req, res) => {
+    req.session.destroy();
+    res.json({ melding: 'Logget ut' });
+  });
+  
+  app.get('/api/me', (req, res) => {
+    if (!req.session.user) {
+      return res.status(401).json({ error: 'Du må være logget inn' });
+    }
+    res.json(req.session.user);
   });
   
 app.listen(port, (error) => {
