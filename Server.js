@@ -1,3 +1,4 @@
+import bcrypt from 'bcrypt';
 import express from 'express';
 import db from './db.js';
 
@@ -46,6 +47,39 @@ app.get('/api/rooms', async (req, res) => {
     }
   });
 
+  app.post('/api/users', async (req, res) => {
+    try {
+      const name = req.body.name;
+      const email = req.body.email;
+      const password = req.body.password;
+      const role = req.body.role || 'cleaner';
+  
+      if (!name || !email || !password) {
+        return res.status(400).json({ error: 'Navn, e-post og passord må fylles ut' });
+      }
+  
+      if (role !== 'cleaner' && role !== 'admin') {
+        return res.status(400).json({ error: 'Rollen må være cleaner eller admin' });
+      }
+  
+      const [existing] = await db.execute('SELECT id FROM users WHERE email = ?', [email]);
+      if (existing.length > 0) {
+        return res.status(400).json({ error: 'E-posten er allerede i bruk' });
+      }
+  
+      const passwordHash = await bcrypt.hash(password, 10);
+  
+      const [result] = await db.execute(
+        'INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)',
+        [name, email, passwordHash, role]
+      );
+      res.status(201).json({ id: result.insertId, name: name, email: email, role: role });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Noe gikk galt med databasen' });
+    }
+  });
+  
 app.listen(port, (error) => {
   if (error) {
     console.error('Klarte ikke starte server:', error.message);
