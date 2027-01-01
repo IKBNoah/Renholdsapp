@@ -1,0 +1,23 @@
+meta {
+  name: Ny bruker
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/api/users
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Ny Renholder",
+    "email": "renholder@skole.no",
+    "password": "hemmelig1"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
