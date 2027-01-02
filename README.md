@@ -18,8 +18,8 @@ System for utlån av utstyr på skolen.
 | --- | --- | --- | --- |
 | GET | `/api/test` | Tester at serveren svarer | Alle |
 | GET | `/api/rooms` | Viser alle rooms | Alle |
-| POST | `/api/rooms` | Legger til rooms | Alle |
-| POST | `/api/users` | Oppretter en bruker | Alle |
+| POST | `/api/rooms` | Legger til rooms | Admin |
+| POST | `/api/users` | Oppretter en bruker | Admin |
 | POST | `/api/login` | Logger inn | Alle |
 | POST | `/api/logout` | Logger ut | Alle |
 | GET | `/api/me` | Viser hvem som er logget inn | Innlogget |

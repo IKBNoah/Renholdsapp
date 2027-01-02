@@ -12,14 +12,21 @@ async function showUser() {
     button.textContent = 'Logg ut';
     button.addEventListener('click', logout);
     userInfo.appendChild(button);
+  
+    if (user.role === 'admin') {
+      const link = document.createElement('a');
+      link.href = 'add-room.html';
+      link.textContent = 'Legg til rom';
+      userInfo.append(' ', link);
+    }
   }
   
   async function logout() {
     await fetch('/api/logout', { method: 'POST' });
     location.reload();
   }
-
-async function showRooms() {
+  
+  async function showRooms() {
     const list = document.getElementById('rooms-list');
     list.innerHTML = '<li>Laster ...</li>';
   
@@ -33,7 +40,7 @@ async function showRooms() {
       list.innerHTML = '';
       for (const room of rooms) {
         const li = document.createElement('li');
-        li.textContent = `${room.name} (${room.location}) – hver${room.cleaning_interval_days}. dag`;
+        li.textContent = `${room.name} (${room.location}) – hver ${room.cleaning_interval_days}. dag`;
         list.appendChild(li);
       }
     } catch (error) {
