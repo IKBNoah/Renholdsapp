@@ -1,5 +1,5 @@
 # Renholdsapp
-Jeg skal utvikle din første fullstack-applikasjon på egen hånd: en app som holder oversikt over renhold på skolen. Prosjektet gjennomføres individuelt.
+Jeg skal utvikle min første fullstack-applikasjon på egen hånd: en app som holder oversikt over renhold på skolen. Prosjektet gjennomføres individuelt.
 
 # Utlånssystem
 
@@ -23,3 +23,6 @@ System for utlån av utstyr på skolen.
 | POST | `/api/login` | Logger inn | Alle |
 | POST | `/api/logout` | Logger ut | Alle |
 | GET | `/api/me` | Viser hvem som er logget inn | Innlogget |
+| POST | `/api/assigments` | oppretter nytt oppdrag | Admin |
+| GET | `/api/my-assigments` | Viser mine assigments | Innlogget |
+| PUT | `/api/assigments/:id/complete` | Markerer oppdrag som vasket | Innlogget |

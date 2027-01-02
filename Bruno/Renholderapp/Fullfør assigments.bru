@@ -1,0 +1,15 @@
+meta {
+  name: Fullfør assigments
+  type: http
+  seq: 11
+}
+
+put {
+  url: http://localhost:3000/api/assignments/4/complete
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
